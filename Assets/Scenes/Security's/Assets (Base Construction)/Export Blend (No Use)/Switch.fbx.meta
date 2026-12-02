@@ -8,12 +8,12 @@ ModelImporter:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Indicator OFF
-    second: {fileID: 2100000, guid: d4bafa5600b572c48856ee24e8c71ca0, type: 2}
+    second: {fileID: 2100000, guid: ebefcded65390d443983c6d3842a6ff3, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
       name: Indicator ON
-    second: {fileID: 2100000, guid: edabbbc3e1ee8834c8d3824bf04e4250, type: 2}
+    second: {fileID: 2100000, guid: 5a69bf3070d5fb347894fc17193670e2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
