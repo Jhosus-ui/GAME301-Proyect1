@@ -1,4 +1,9 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
+using TMPro;
+using System.Collections.Generic;
+using UnityEngine.UIElements;
+using System.Runtime.CompilerServices;
 
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
@@ -23,7 +28,20 @@ public class PlayerController : MonoBehaviour
     private bool isGrounded;
     private Vector3 shootDirection;
     private float shootRotationTimer = 0f;
+    public TMP_Text ButtonPrompt;
+    [Header("Audio Stuff")]
+    public AudioSource FootstepsSource;
+    public AudioSource MiscSource;
+    public AudioClip CurrentFootstepSFX;
+    public List<AudioClip> WalkSFXs;
+    public AudioClip CrashSFX;
+    private bool PlayCrashSound;
 
+    [Header("Animation")]
+    public Animator PlayerAnim;
+
+    private float moveX;
+    private float moveZ;
     private void Start()
     {
         controller = GetComponent<CharacterController>();
@@ -33,6 +51,12 @@ public class PlayerController : MonoBehaviour
     private void Update()
     {
         isGrounded = controller.isGrounded;
+
+        if (isGrounded && PlayCrashSound)
+        {
+            MiscSource.PlayOneShot(CrashSFX, 0.25f);
+            PlayCrashSound = false;
+        }
 
         // Maintain ground contact when the player is not jumping.
         if (isGrounded && velocity.y < 0)
@@ -49,8 +73,8 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
-        float moveX = Input.GetAxis("Horizontal");
-        float moveZ = Input.GetAxis("Vertical");
+        moveX = Input.GetAxis("Horizontal");
+        moveZ = Input.GetAxis("Vertical");
 
         Vector3 move = transform.right * moveX + transform.forward * moveZ;
         controller.Move(move * speed * Time.deltaTime);
@@ -60,6 +84,7 @@ public class PlayerController : MonoBehaviour
         if (Input.GetButtonDown("Jump") && isGrounded)
         {
             velocity.y = Mathf.Sqrt(jumpHeight * -2f * gravity);
+            PlayCrashSound = true;
         }
 
         velocity.y += gravity * Time.deltaTime;
@@ -71,14 +96,51 @@ public class PlayerController : MonoBehaviour
         {
             Quaternion targetRotation = Quaternion.LookRotation(shootDirection);
 
-            playerVisual.rotation = Quaternion.Slerp(playerVisual.rotation,targetRotation,rotationSpeed * Time.deltaTime);
+            playerVisual.rotation = Quaternion.Slerp(playerVisual.rotation, targetRotation, rotationSpeed * Time.deltaTime);
             shootRotationTimer -= Time.deltaTime;
         }
         else if (move != Vector3.zero)
         {
             Quaternion targetRotation = Quaternion.LookRotation(move);
 
-            playerVisual.rotation = Quaternion.Slerp(playerVisual.rotation,targetRotation,rotationSpeed * Time.deltaTime);
+            playerVisual.rotation = Quaternion.Slerp(playerVisual.rotation, targetRotation, rotationSpeed * Time.deltaTime);
+        }
+
+        if (Input.GetKeyDown(KeyCode.Escape))
+        {
+            SceneManager.LoadScene("MainMenu");
+        }
+
+        if ((moveX != 0 || moveZ != 0) && isGrounded)
+        {
+            if (!FootstepsSource.isPlaying)
+            {
+
+                FootstepsSource.PlayOneShot(CurrentFootstepSFX, 1.25f);
+            }
+        }
+        else
+        {
+            FootstepsSource.Stop();
+        }
+
+
+        //animation stuff, 0 = Idle, 1 = Walking, 2 = Jumping
+        if (!isGrounded)
+        {
+            PlayerAnim.SetInteger("State", 2);
+        }
+        else
+        {
+
+            if (moveX != 0 || moveZ != 0)
+            {
+                PlayerAnim.SetInteger("State", 1);
+            }
+            else
+            {
+                PlayerAnim.SetInteger("State", 0);
+            }
         }
     }
 
@@ -92,6 +154,37 @@ public class PlayerController : MonoBehaviour
         {
             shootDirection.Normalize();
             shootRotationTimer = shootRotationDuration;
+        }
+    }
+    public void ShowDirection(string info)
+    {
+        // ButtonPrompt.text = info;
+    }
+
+    public void HideDirection()
+    {
+        // ButtonPrompt.text = null;
+    }
+
+    private void OnControllerColliderHit(ControllerColliderHit hit)
+    {
+
+        //Sets the walking sound effect to be whatever the tag of the floor is.
+        if (hit.gameObject.CompareTag("Stone"))
+        {
+            CurrentFootstepSFX = WalkSFXs[0];
+        }
+        if (hit.gameObject.CompareTag("Metal"))
+        {
+            CurrentFootstepSFX = WalkSFXs[1];
+        }
+        if (hit.gameObject.CompareTag("Grass"))
+        {
+            CurrentFootstepSFX = WalkSFXs[2];
+        }
+        if (hit.gameObject.CompareTag("Tile"))
+        {
+            CurrentFootstepSFX = WalkSFXs[3];
         }
     }
 }
