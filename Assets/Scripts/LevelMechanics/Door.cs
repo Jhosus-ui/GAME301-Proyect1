@@ -11,7 +11,7 @@ public class Door : MonoBehaviour
     private Vector3 rightClosedPosition;
     public AudioSource DoorAS;
     public AudioClip DoorSFX;
-    public float DoorSpeed;
+    public float DoorSpeed = 0.39f;
     public float DoorTravelAmount;
     public DoorState DS;
     public Vector3 openingDirection;
@@ -26,7 +26,7 @@ public class Door : MonoBehaviour
     private void Update()
     {
         //switch statement with a state machine so we can easily expand on the door's behavior depending on what state it's in.
-        switch (DS) 
+        switch (DS)
         {
             case DoorState.Opening:
                 //DoorSpeed controls how fast the doors reach the target destination (openDistance), Door Travel Amount controls how much progress the door has made towards the destination
@@ -42,7 +42,7 @@ public class Door : MonoBehaviour
                 else
                 {
                     DS = DoorState.Open;
-                    
+
                 }
                 break;
         }

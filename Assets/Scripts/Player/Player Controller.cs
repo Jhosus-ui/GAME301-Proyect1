@@ -158,16 +158,18 @@ public class PlayerController : MonoBehaviour
     }
     public void ShowDirection(string info)
     {
-       // ButtonPrompt.text = info;
+        // ButtonPrompt.text = info;
     }
 
     public void HideDirection()
     {
-       // ButtonPrompt.text = null;
+        // ButtonPrompt.text = null;
     }
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
+
+        //Sets the walking sound effect to be whatever the tag of the floor is.
         if (hit.gameObject.CompareTag("Stone"))
         {
             CurrentFootstepSFX = WalkSFXs[0];
