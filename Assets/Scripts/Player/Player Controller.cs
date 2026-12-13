@@ -168,6 +168,8 @@ public class PlayerController : MonoBehaviour
 
     private void OnControllerColliderHit(ControllerColliderHit hit)
     {
+
+        //Sets the walking sound effect to be whatever the tag of the floor is.
         if (hit.gameObject.CompareTag("Stone"))
         {
             CurrentFootstepSFX = WalkSFXs[0];

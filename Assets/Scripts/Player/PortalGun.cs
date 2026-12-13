@@ -1,3 +1,4 @@
+using JetBrains.Annotations;
 using System.Runtime.CompilerServices;
 using UnityEngine;
 using UnityEngine.Animations;
@@ -11,7 +12,7 @@ public class PortalGun : MonoBehaviour
     public Transform redPortal;
     public LayerMask portalSurface;
     public PlayerController playerController;
-    public GameObject PortalGunModel;
+    public MeshRenderer PortalGunModel;
     public bool PortalGunActive;
 
     [SerializeField] private LayerMask portalBlocker;
@@ -27,13 +28,14 @@ public class PortalGun : MonoBehaviour
     }
     private void Update()
     {
+        //Enables and disables the portal gun model's mesh renderer based on if the gun is enabled.
         if (PortalGunActive)
         {
-            PortalGunModel.SetActive(true);
+            PortalGunModel.enabled = true;
         }
         else
         {
-            PortalGunModel.SetActive(false);
+            PortalGunModel.enabled = false;
         }
         // A single left click attempts to place the Blue Portal.
         // The player no longer needs to enter a separate aiming mode.
@@ -125,5 +127,11 @@ public class PortalGun : MonoBehaviour
             redPortal.position = hit.point + hit.normal * 0.02f;
             portalShootaudio.Play();
         }
+        
+    }
+    public void TogglePortalEquipped(bool isEquipped)
+    {
+        //Called by the FloorPortalGun script when the player picks up the portal gun.
+        PortalGunActive = isEquipped;
     }
 }

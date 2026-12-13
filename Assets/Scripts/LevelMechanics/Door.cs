@@ -11,7 +11,7 @@ public class Door : MonoBehaviour
     private Vector3 rightClosedPosition;
     public AudioSource DoorAS;
     public AudioClip DoorSFX;
-    public float DoorSpeed;
+    public float DoorSpeed = 0.39f;
     public float DoorTravelAmount;
     public DoorState DS;
     public Vector3 openingDirection;
