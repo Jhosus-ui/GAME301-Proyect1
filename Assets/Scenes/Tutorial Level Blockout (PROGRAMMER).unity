@@ -31497,6 +31497,10 @@ MonoBehaviour:
   openDistance: 10
   DoorAS: {fileID: 1226552595}
   DoorSFX: {fileID: 8300000, guid: 88a505ac57654bf4fbc1c800e556e736, type: 3}
+  DoorSpeed: 0.39
+  DoorTravelAmount: 0
+  DS: 0
+  openingDirection: {x: 0, y: 0, z: 0}
 --- !u!82 &1226552594
 AudioSource:
   m_ObjectHideFlags: 0
@@ -32316,6 +32320,10 @@ PrefabInstance:
       propertyPath: playerCamera
       value: 
       objectReference: {fileID: 1571169291}
+    - target: {fileID: 25080792462520519, guid: 0dfbd7ce2e4af464081904310af14ba7, type: 3}
+      propertyPath: PortalGunModel
+      value: 
+      objectReference: {fileID: 1794491075}
     - target: {fileID: 162978274405447459, guid: 0dfbd7ce2e4af464081904310af14ba7, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -34823,6 +34831,10 @@ MonoBehaviour:
   openDistance: 10
   DoorAS: {fileID: 1313155731}
   DoorSFX: {fileID: 8300000, guid: 88a505ac57654bf4fbc1c800e556e736, type: 3}
+  DoorSpeed: 0.39
+  DoorTravelAmount: 0
+  DS: 0
+  openingDirection: {x: 0, y: 0, z: 0}
 --- !u!114 &1313155733
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -47401,6 +47413,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 706144442567226311, guid: afad820ad2c77c2408a0c50d66c551c2, type: 3}
   m_PrefabInstance: {fileID: 608977}
   m_PrefabAsset: {fileID: 0}
+--- !u!23 &1794491075 stripped
+MeshRenderer:
+  m_CorrespondingSourceObject: {fileID: 3508232195351820383, guid: 7a9d1dd98000b104e8e6861da1c30df3, type: 3}
+  m_PrefabInstance: {fileID: 1486288915}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &1797634213
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -47999,6 +48016,10 @@ MonoBehaviour:
   openDistance: 10
   DoorAS: {fileID: 1813529847}
   DoorSFX: {fileID: 8300000, guid: 88a505ac57654bf4fbc1c800e556e736, type: 3}
+  DoorSpeed: 0.39
+  DoorTravelAmount: 0
+  DS: 0
+  openingDirection: {x: 0, y: 0, z: 0}
 --- !u!82 &1813529847
 AudioSource:
   m_ObjectHideFlags: 0

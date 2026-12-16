@@ -8,15 +8,18 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/MainMenu.unity
     guid: b1c958765e598cd438a3523a022e6711
-  - enabled: 1
-    path: Assets/Scenes/Tutorial Level Blockout (PROGRAMMER).unity
-    guid: 5a2f96b656539d14a8d0cc66bc0641c2
-  - enabled: 1
+  - enabled: 0
+    path: Assets/Scenes/Tutorial Level Blockout (Programmer).unity
+    guid: 6a82eb35dc118b24982b1c1cfed34678
+  - enabled: 0
     path: Assets/Scenes/Tutorial Level Blockout.unity
     guid: 5a8cb4816cd29384881a2cc76c7b5bc2
-  - enabled: 1
+  - enabled: 0
     path: Assets/Scenes/GAMEPLAY INTEGRATION.unity
     guid: 2c986a3c3c5c2f64c89c9a7753d9ebdc
+  - enabled: 1
+    path: Assets/Scenes/Tutorial Level Blockout (Producer).unity
+    guid: 0155e68e46295cd46a8ba50d718ab27a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   m_UseUCBPForAssetBundles: 0

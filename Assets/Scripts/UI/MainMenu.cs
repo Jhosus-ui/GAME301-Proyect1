@@ -1,4 +1,4 @@
-using UnityEditor.ShaderGraph.Internal;
+
 using UnityEngine;
 using UnityEngine.Experimental.GlobalIllumination;
 using UnityEngine.SceneManagement;
@@ -37,7 +37,7 @@ public class MainMenu : MonoBehaviour
 
             if (Opacity > 1)
             {
-                SceneManager.LoadScene("Tutorial Level Blockout (PROGRAMMER)");
+                SceneManager.LoadScene("Tutorial Level Blockout (Producer)");
             }
         }
     }
